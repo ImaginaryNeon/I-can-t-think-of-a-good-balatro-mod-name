@@ -76,11 +76,13 @@ SMODS.Blind {
             end
         end ]] -- old code
         if context.debuff_hand then
-            if context.scoring_name == G.GAME.current_round.neonmod_bighandthing then
-                blind.triggered = true
-                return {
-                    debuff = true
-                }
+            if G.GAME.current_round.neonmod_bighandthing then
+                if context.scoring_name == G.GAME.current_round.neonmod_bighandthing then
+                    blind.triggered = true
+                    return {
+                        debuff = true
+                    }
+                end
             end
         end
     end,
@@ -130,10 +132,14 @@ SMODS.Blind {
             end
         end]]
         if context.debuff_card and context.debuff_card.area == G.jokers then
-            if (G.PROFILES[G.SETTINGS.profile].joker_usage[context.debuff_card.config.center.key].count or 0) >= (G.GAME.current_round.neonmod_min_uses or 1) then
-                return {
-                    debuff = true
-                }
+            if G.PROFILES[G.SETTINGS.profile].joker_usage[context.debuff_card.config.center.key] then
+                if G.GAME.current_round.neonmod_min_uses then
+                    if (G.PROFILES[G.SETTINGS.profile].joker_usage[context.debuff_card.config.center.key].count or 0) >= (G.GAME.current_round.neonmod_min_uses or 1) then
+                        return {
+                            debuff = true
+                        }
+                    end
+                end
             end
         end
     end,
