@@ -609,6 +609,64 @@ return {
                     "{X:red,C:white}X#1#{} Mult",
                 }
             },
+            j_neonmod_ogerpon_teal = {
+                name = 'Ogerpon',
+                text = {
+                    {
+                        "This Joker gains {C:chips}+#1#{} Mult",
+                        "when {C:gold}money{} is lost",
+                        "{C:inactive}(Currently {C:mult}+#2#{C:inactive} Mult){}"
+                    },
+                    {
+                        "This Joker changes forms",
+                        "when a {C:attention}suit-changing{}",
+                        "{C:tarot}Tarot{} card is used",
+                    }
+                },
+            },
+            j_neonmod_ogerpon_wellspring = {
+                name = 'Ogerpon (Wellspring Mask)',
+                text = {
+                    {
+                        "Earn {C:gold}$#1#{} for each",
+                        "played and {C:attention}unscoring{} card"
+                    },
+                    {
+                        "This Joker changes forms",
+                        "when a {C:attention}suit-changing{}",
+                        "{C:tarot}Tarot{} card is used",
+                    }
+                },
+            },
+            j_neonmod_ogerpon_hearthflame = {
+                name = 'Ogerpon (Hearthflame Mask)',
+                text = {
+                    {
+                        "Earn {C:gold}$#1#{} for each",
+                        "played and {C:attention}unscoring{} card"
+                    },
+                    {
+                        "This Joker changes forms",
+                        "when a {C:attention}suit-changing{}",
+                        "{C:tarot}Tarot{} card is used",
+                    }
+                },
+            },
+            j_neonmod_ogerpon_cornerstone = {
+                name = 'Ogerpon (Cornerstone Mask)',
+                text = {
+                    {
+                        "Creates a {C:tarot}Tarot{} card",
+                        "when a {C:attention}Stone Card{} scores"
+                    },
+                    {
+                        "This Joker changes forms",
+                        "when a {C:attention}suit-changing{}",
+                        "{C:tarot}Tarot{} card is used",
+                    }
+                },
+            },
+
             -- abandonia shit, don't mind it
             j_neonmod_spellcheck = {
                 name = 'Spell Check',
