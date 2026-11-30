@@ -613,9 +613,9 @@ return {
                 name = 'Ogerpon',
                 text = {
                     {
-                        "This Joker gains {C:chips}+#1#{} Mult",
+                        "This Joker gains {C:mult}+#2#{} Mult",
                         "when {C:gold}money{} is lost",
-                        "{C:inactive}(Currently {C:mult}+#2#{C:inactive} Mult){}"
+                        "{C:inactive}(Currently {C:mult}+#1#{C:inactive} Mult){}"
                     },
                     {
                         "This Joker changes forms",
@@ -642,8 +642,10 @@ return {
                 name = 'Ogerpon (Hearthflame Mask)',
                 text = {
                     {
-                        "Earn {C:gold}$#1#{} for each",
-                        "played and {C:attention}unscoring{} card"
+                        "This Joker gains {X:mult,C:white}X#1#{} Mult",
+                        "if played hand triggers the",
+                        "{C:attention}Boss Blind{} ability",
+                        "{C:inactive}(Currently {X:mult,C:white}X#2#{C:inactive} Mult){}"
                     },
                     {
                         "This Joker changes forms",
@@ -657,7 +659,8 @@ return {
                 text = {
                     {
                         "Creates a {C:tarot}Tarot{} card",
-                        "when a {C:attention}Stone Card{} scores"
+                        "when a {C:attention}Stone Card{} scores",
+                        "{C:inactive}(Must have room){}"
                     },
                     {
                         "This Joker changes forms",

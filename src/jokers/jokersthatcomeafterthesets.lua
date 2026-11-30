@@ -234,21 +234,26 @@ SMODS.Joker {
 
 SMODS.Joker { -- Ogerpon (Teal Mask)
     key = "ogerpon_teal",
-    rarity = 2,
+    rarity = 3,
     atlas = 'jonklers2',
     pos = { x = 0, y = 4 },
-    soul_pos = { x = 0, y = 2 },
+    soul_pos = { x = 2, y = 3 },
     cost = 9,
     --discovered = false,
     blueprint_compat = false,
     demicoloncompat = false,
     attributes = { 'scaling', 'mult', 'videogame', 'tarot' },
-    config = { extra = { mult = 0, mult_gain = 2 } },
+    config = { extra = { mult = 0, mult_gain = 1, xmult = 1 } },
     loc_vars = function(self, info_queue, card)
-        info_queue[#info_queue + 1] = G.P_CENTERS.m_stone
         return { vars = { card.ability.extra.mult, card.ability.extra.mult_gain } }
     end,
     calculate = function(self, card, context)
+        if context.setting_blind then
+            card.children.floating_sprite:set_sprite_pos({ x = 0, y = 2 })
+        end
+        if context.end_of_round then
+            card.children.floating_sprite:set_sprite_pos({ x = 2, y = 3 })
+        end
         if context.money_altered and not context.blueprint then
             if context.amount < 0 then
                 SMODS.scale_card(card, {
@@ -267,17 +272,21 @@ SMODS.Joker { -- Ogerpon (Teal Mask)
             end
         end
         if context.using_consumeable and not context.blueprint then
-            --[[if context.consumeable.ability.key == "c_star" then -- Teal
+            --[[if context.consumeable.ability.name == "The Star" then -- You are here
                 card:set_ability("j_neonmod_ogerpon_teal")
+                card.children.floating_sprite:set_sprite_pos({ x = 0, y = 2 })
             end--]]
-            if context.consumeable.ability.key == "c_moon" then -- Wellspring
+            if context.consumeable.ability.name == "The Moon" then -- Wellspring
                 card:set_ability("j_neonmod_ogerpon_wellspring")
+                card.children.floating_sprite:set_sprite_pos({ x = 1, y = 2 })
             end
-            if context.consumeable.ability.key == "c_sun" then -- Hearthflame
+            if context.consumeable.ability.name == "The Sun" then -- Hearthflame
                 card:set_ability("j_neonmod_ogerpon_hearthflame")
+                card.children.floating_sprite:set_sprite_pos({ x = 2, y = 2 })
             end
-            if context.consumeable.ability.key == "c_world" then -- Cornerstone
+            if context.consumeable.ability.name == "The World" then -- Cornerstone
                 card:set_ability("j_neonmod_ogerpon_cornerstone")
+                card.children.floating_sprite:set_sprite_pos({ x = 3, y = 2 })
             end
         end
     end,
@@ -285,44 +294,54 @@ SMODS.Joker { -- Ogerpon (Teal Mask)
 
 SMODS.Joker { -- Ogerpon (Wellspring Mask)
     key = "ogerpon_wellspring",
-    rarity = 2,
+    rarity = 3,
     atlas = 'jonklers2',
     pos = { x = 1, y = 4 },
-    soul_pos = { x = 1, y = 2 },
+    soul_pos = { x = 2, y = 3 },
     cost = 9,
     --discovered = false,
-    blueprint_compat = false,
-    demicoloncompat = false,
+    blueprint_compat = true,
+    demicoloncompat = true,
     attributes = { 'videogame', 'economy', 'tarot' },
     config = {
         extra = {
             dollars = 1,
             mult = 0,
-            mult_gain = 8
+            mult_gain = 8,
+            xmult = 1
         },
     },
     loc_vars = function(self, info_queue, card)
         return { vars = { card.ability.extra.dollars } }
     end,
     calculate = function(self, card, context)
+        if context.setting_blind then
+            card.children.floating_sprite:set_sprite_pos({ x = 1, y = 2 })
+        end
+        if context.end_of_round then
+            card.children.floating_sprite:set_sprite_pos({ x = 2, y = 3 })
+        end
         if (context.individual and context.cardarea == "unscored") or context.forcetrigger then
             return {
                 dollars = card.ability.extra.dollars
             }
         end
         if context.using_consumeable and not context.blueprint then
-            if context.consumeable.ability.key == "c_star" then -- Teal
+            if context.consumeable.ability.name == "The Star" then -- Teal
                 card:set_ability("j_neonmod_ogerpon_teal")
+                card.children.floating_sprite:set_sprite_pos({ x = 0, y = 2 })
             end
-            --[[
-            if context.consumeable.ability.key == "c_moon" then -- Wellspring
+            --[[if context.consumeable.ability.name == "The Moon" then -- You are here
                 card:set_ability("j_neonmod_ogerpon_wellspring")
+                card.children.floating_sprite:set_sprite_pos({ x = 1, y = 2 })
             end--]]
-            if context.consumeable.ability.key == "c_sun" then -- Hearthflame
+            if context.consumeable.ability.name == "The Sun" then -- Hearthflame
                 card:set_ability("j_neonmod_ogerpon_hearthflame")
+                card.children.floating_sprite:set_sprite_pos({ x = 2, y = 2 })
             end
-            if context.consumeable.ability.key == "c_world" then -- Cornerstone
+            if context.consumeable.ability.name == "The World" then -- Cornerstone
                 card:set_ability("j_neonmod_ogerpon_cornerstone")
+                card.children.floating_sprite:set_sprite_pos({ x = 3, y = 2 })
             end
         end
     end,
@@ -330,26 +349,32 @@ SMODS.Joker { -- Ogerpon (Wellspring Mask)
 
 SMODS.Joker { -- Ogerpon (Hearthflame Mask)
     key = "ogerpon_hearthflame",
-    rarity = 2,
+    rarity = 3,
     atlas = 'jonklers2',
     pos = { x = 2, y = 4 },
-    soul_pos = { x = 2, y = 2 },
+    soul_pos = { x = 2, y = 3 },
     cost = 9,
     --discovered = false,
     blueprint_compat = false,
     demicoloncompat = false,
     attributes = { 'xmult', 'videogame', 'tarot' },
-    config = { extra = { mult = 0, mult_gain = 2 } },
+    config = { extra = { mult = 0, xmult = 1, xmult_gain = 0.25 } },
     loc_vars = function(self, info_queue, card)
-        return { vars = { card.ability.extra.xmult, } }
+        return { vars = { card.ability.extra.xmult_gain, card.ability.extra.xmult } }
     end,
     calculate = function(self, card, context)
-        if context.money_altered and not context.blueprint then
-            if context.amount < 0 then
+        if context.setting_blind then
+            card.children.floating_sprite:set_sprite_pos({ x = 2, y = 2 })
+        end
+        if context.end_of_round then
+            card.children.floating_sprite:set_sprite_pos({ x = 2, y = 3 })
+        end
+        if (context.debuffed_hand or context.joker_main) and not context.blueprint then
+            if G.GAME.blind.triggered then
                 SMODS.scale_card(card, {
                     ref_table = card.ability.extra,
-                    ref_value = 'mult',
-                    scalar_value = 'mult_gain',
+                    ref_value = 'xmult',
+                    scalar_value = 'xmult_gain',
                     message_colour = G.C.ATTENTION
                 })
             end
@@ -357,22 +382,26 @@ SMODS.Joker { -- Ogerpon (Hearthflame Mask)
         if context.joker_main or context.forcetrigger then
             if card.ability.extra.mult > 0 then
                 return {
-                    mult = card.ability.extra.mult
+                    xmult = card.ability.extra.xmult
                 }
             end
         end
         if context.using_consumeable and not context.blueprint then
-            --[[if context.consumeable.ability.key == "c_star" then -- Teal
+            if context.consumeable.ability.name == "The Star" then -- Teal
                 card:set_ability("j_neonmod_ogerpon_teal")
-            end--]]
-            if context.consumeable.ability.key == "c_moon" then -- Wellspring
+                card.children.floating_sprite:set_sprite_pos({ x = 0, y = 2 })
+            end
+            if context.consumeable.ability.name == "The Moon" then -- Wellspring
                 card:set_ability("j_neonmod_ogerpon_wellspring")
+                card.children.floating_sprite:set_sprite_pos({ x = 1, y = 2 })
             end
-            if context.consumeable.ability.key == "c_sun" then -- Hearthflame
+            --[[if context.consumeable.ability.name == "The Sun" then -- You are here
                 card:set_ability("j_neonmod_ogerpon_hearthflame")
-            end
-            if context.consumeable.ability.key == "c_world" then -- Cornerstone
+                card.children.floating_sprite:set_sprite_pos({ x = 2, y = 2 })
+            end--]]
+            if context.consumeable.ability.name == "The World" then -- Cornerstone
                 card:set_ability("j_neonmod_ogerpon_cornerstone")
+                card.children.floating_sprite:set_sprite_pos({ x = 3, y = 2 })
             end
         end
     end,
@@ -380,50 +409,90 @@ SMODS.Joker { -- Ogerpon (Hearthflame Mask)
 
 SMODS.Joker { -- Ogerpon (Cornerstone Mask)
     key = "ogerpon_cornerstone",
-    rarity = 2,
+    rarity = 3,
     atlas = 'jonklers2',
     pos = { x = 3, y = 4 },
-    soul_pos = { x = 3, y = 2 },
+    soul_pos = { x = 2, y = 3 },
     cost = 9,
     --discovered = false,
-    blueprint_compat = false,
-    demicoloncompat = false,
-    attributes = { 'xmult', 'videogame', 'tarot' },
-    config = { extra = { mult = 0, mult_gain = 2 } },
+    blueprint_compat = true,
+    demicoloncompat = true,
+    attributes = { 'xmult', 'videogame', 'tarot', 'generation' },
+    config = { extra = { mult = 0, mult_gain = 2, xmult = 1, } },
     loc_vars = function(self, info_queue, card)
+        info_queue[#info_queue + 1] = G.P_CENTERS.m_stone
         return { vars = { card.ability.extra.xmult, } }
     end,
     calculate = function(self, card, context)
-        if context.money_altered and not context.blueprint then
-            if context.amount < 0 then
-                SMODS.scale_card(card, {
-                    ref_table = card.ability.extra,
-                    ref_value = 'mult',
-                    scalar_value = 'mult_gain',
-                    message_colour = G.C.ATTENTION
-                })
-            end
+        if context.setting_blind then
+            card.children.floating_sprite:set_sprite_pos({ x = 3, y = 2 })
         end
-        if context.joker_main or context.forcetrigger then
-            if card.ability.extra.mult > 0 then
+        if context.end_of_round then
+            card.children.floating_sprite:set_sprite_pos({ x = 2, y = 3 })
+        end
+        if context.individual and context.cardarea == G.play and
+            #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
+            if SMODS.has_enhancement(context.other_card, "m_stone") then
+                G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
                 return {
-                    mult = card.ability.extra.mult
+                    extra = {
+                        message = localize('k_plus_tarot'),
+                        message_card = card,
+                        func = function() -- This is for timing purposes, everything here runs after the message
+                            G.E_MANAGER:add_event(Event({
+                                func = (function()
+                                    SMODS.add_card {
+                                        set = 'Tarot',
+                                        key_append = 'neonmod_ogerpon_cornerstone'
+                                    }
+                                    G.GAME.consumeable_buffer = 0
+                                    return true
+                                end)
+                            }))
+                        end
+                    },
                 }
             end
         end
+        if context.forcetrigger and #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
+            G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
+            return {
+                extra = {
+                    message = localize('k_plus_tarot'),
+                    message_card = card,
+                    func = function() -- This is for timing purposes, everything here runs after the message
+                        G.E_MANAGER:add_event(Event({
+                            func = (function()
+                                SMODS.add_card {
+                                    set = 'Tarot',
+                                    key_append = 'neonmod_ogerpon_cornerstone'
+                                }
+                                G.GAME.consumeable_buffer = 0
+                                return true
+                            end)
+                        }))
+                    end
+                },
+            }
+        end
         if context.using_consumeable and not context.blueprint then
-            --[[if context.consumeable.ability.key == "c_star" then -- Teal
+            --print(context.consumeable.ability)
+            if context.consumeable.ability.name == "The Star" then -- Teal
                 card:set_ability("j_neonmod_ogerpon_teal")
-            end--]]
-            if context.consumeable.ability.key == "c_moon" then -- Wellspring
+                card.children.floating_sprite:set_sprite_pos({ x = 0, y = 2 })
+            end
+            if context.consumeable.ability.name == "The Moon" then -- Wellspring
                 card:set_ability("j_neonmod_ogerpon_wellspring")
+                card.children.floating_sprite:set_sprite_pos({ x = 1, y = 2 })
             end
-            if context.consumeable.ability.key == "c_sun" then -- Hearthflame
+            if context.consumeable.ability.name == "The Sun" then -- Hearthflame
                 card:set_ability("j_neonmod_ogerpon_hearthflame")
+                card.children.floating_sprite:set_sprite_pos({ x = 2, y = 2 })
             end
-            if context.consumeable.ability.key == "c_world" then -- Cornerstone
+            --[[if context.consumeable.ability.name == "The World" then -- You are here
                 card:set_ability("j_neonmod_ogerpon_cornerstone")
-            end
+                card.children.floating_sprite:set_sprite_pos({ x = 3, y = 2 })
+            end--]]
         end
     end,
 }
