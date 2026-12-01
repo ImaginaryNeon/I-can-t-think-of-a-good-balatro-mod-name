@@ -977,7 +977,6 @@ jd_def["j_neonmod_gene"] = { -- Gene
     }
 }
 
-
 jd_def["j_neonmod_jokerunbound"] = { -- Unbound Joker
     text = {
         {
@@ -988,3 +987,109 @@ jd_def["j_neonmod_jokerunbound"] = { -- Unbound Joker
         }
     }
 }
+
+jd_def["j_neonmod_ogerpon"] = { -- Ogerpon
+    text = {
+        {
+            border_nodes = {
+                { ref_table = "card.joker_display_values", ref_value = "sign", },
+                { ref_table = "card.joker_display_values", ref_value = "number", }, -- retrigger_type = "mult" },
+                --{ ref_table = "card.ability.joker_display_values", ref_value = "xmult",  retrigger_type = "exp" },
+            },
+            --border_colour = G.C.CHIPS
+        }
+    },
+
+    calc_function = function(card)
+        card.joker_display_values.active = false
+        card.joker_display_values.sign = "+"
+        card.joker_display_values.number = 0
+        card.joker_display_values.xmult = ""
+        local count = 0
+        local text, _, scoring_hand = JokerDisplay.evaluate_hand()
+        if card.ability.extra.mask == "Hearthflame" then
+            card.joker_display_values.sign = "X"
+            --card.joker_display_values.xmult = ((card.ability.extra.xmult or 1) ^ JokerDisplay.calculate_joker_triggers(card)) or 1
+            card.joker_display_values.number = ((card.ability.extra.xmult or 1) ^ JokerDisplay.calculate_joker_triggers(card))
+                or 1
+            card.joker_display_values.active = true
+        end
+        if card.ability.extra.mask == "Teal" then
+            card.joker_display_values.number = ((card.ability.extra.mult or 0) * JokerDisplay.calculate_joker_triggers(card))
+                or 0
+            card.joker_display_values.xmult = card.ability.extra.xmult
+        end
+        if card.ability.extra.mask == "Wellspring" then
+            card.joker_display_values.sign = "+$"
+            if text ~= "Unknown" then
+                for _, pcard in ipairs(JokerDisplay.current_hand) do
+                    if not SMODS.in_scoring(pcard, scoring_hand) then
+                        count = count +
+                            (JokerDisplay.calculate_card_triggers(pcard, nil, true) * JokerDisplay.calculate_joker_triggers(card))
+                    end
+                end
+            end
+            card.joker_display_values.number = (card.ability.extra.dollars * count) or 0
+        end
+        if card.ability.extra.mask == "Cornerstone" then
+            if text ~= 'Unknown' then
+                for _, scoring_card in pairs(scoring_hand) do
+                    if SMODS.has_enhancement(scoring_card, "m_stone") then
+                        count = count +
+                            (JokerDisplay.calculate_card_triggers(scoring_card, scoring_hand) * JokerDisplay.calculate_joker_triggers(card))
+                    end
+                end
+            end
+            card.joker_display_values.number = count
+        end
+    end,
+    style_function = function(card, text, reminder_text, extra)
+        if text and text.children[1] then
+            -- Make sure to check if the children exists or it will crash
+            if card.ability.extra.mask == "Hearthflame" then
+                text.children[1].config.colour = G.C.MULT
+                if text.children[1].children[1] and text.children[1].children[2] then --and card.joker_display_values.active
+                    text.children[1].children[1].config.colour = G.C.WHITE
+                    text.children[1].children[2].config.colour = G.C.WHITE
+                    --text.children[1].children[3].config.colour = G.C.WHITE
+                end
+            else
+                text.children[1].config.colour = G.ARGS.LOC_COLOURS.neonmod_clear --G.C.CHIPS
+                if text.children[1].children[1] and text.children[1].children[2] then
+                    if card.ability.extra.mask == "Teal" then
+                        text.children[1].children[1].config.colour = G.C.MULT
+                        text.children[1].children[2].config.colour = G.C.MULT
+                    end
+                    if card.ability.extra.mask == "Wellspring" then
+                        text.children[1].children[1].config.colour = G.C.MONEY
+                        text.children[1].children[2].config.colour = G.C.MONEY
+                    end
+                    if card.ability.extra.mask == "Cornerstone" then
+                        text.children[1].children[1].config.colour = G.C.SECONDARY_SET.Tarot
+                        text.children[1].children[2].config.colour = G.C.SECONDARY_SET.Tarot
+                    end
+                end
+            end
+        end
+        return false
+    end,
+}
+--[[
+jd_def["j_neonmod_ogerpon_hearthflame"] = { -- Ogerpon
+    text = {
+        {
+            border_nodes = {
+                { text = "X" },
+                { ref_table = "card.ability.extra", ref_value = "xmult", retrigger_type = "exp" }
+            }
+        }
+    },
+    style_function = function(card, text, reminder_text, extra)
+        if text and text.children[1] then
+            -- Make sure to check if the children exists or it will crash
+            text.children[1].config.colour = card.joker_display_values.active and G.C.SECONDARY_SET.Spectral or
+                G.C.UI.TEXT_INACTIVE
+        end
+        return false
+    end
+}--]]

@@ -141,8 +141,10 @@ Neonmod.custom_colors = {
             PARTICLES_1 = HEX("c94f79"),
             PARTICLES_2 = HEX("ab5ba9")
         },
-    }
+    },
+    TRANSPARENT = HEX("00000000")
 }
+G.ARGS.LOC_COLOURS.neonmod_clear = Neonmod.custom_colors.TRANSPARENT
 --G.ARGS.LOC_COLOURS.key = Neonmod.custom_colors.key
 --#endregion
 
