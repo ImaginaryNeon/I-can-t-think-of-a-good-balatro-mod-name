@@ -70,7 +70,7 @@ SMODS.Joker {
                 card.ability.extra.total_spent = card.ability.extra.total_spent +
                     numberofredbaronpizzastopurchase * card.ability.extra.fee
                 return {
-                    money = -(numberofredbaronpizzastopurchase * card.ability.extra.fee),
+                    dollars = -(numberofredbaronpizzastopurchase * card.ability.extra.fee),
                     message = localize { type = 'variable', key = 'a_xmult', vars = { card.ability.extra.xmult } }
                 }
             end
