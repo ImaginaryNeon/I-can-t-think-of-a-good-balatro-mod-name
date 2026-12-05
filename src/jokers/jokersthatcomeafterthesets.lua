@@ -155,15 +155,14 @@ SMODS.Joker {
                     it = it + 1
                     selected_tag = pseudorandom_element(tag_pool, 'neonmod_tag_get2' .. it)
                 end
-                --[[
                 G.E_MANAGER:add_event(Event({
                     func = (function()
-                        add_tag({ key = 'tag_double' })
+                        add_tag({ key = selected_tag })
                         play_sound('generic1', 0.9 + math.random() * 0.1, 0.8)
                         play_sound('holo1', 1.2 + math.random() * 0.1, 0.4)
                         return true
                     end)
-                }))--]]
+                }))
                 return nil, true
             end
         end
