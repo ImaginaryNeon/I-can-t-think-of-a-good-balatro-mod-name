@@ -669,6 +669,21 @@ return {
                     }
                 },
             },
+            j_neonmod_ogerpon_voidoni = {
+                name = 'Ogerpon (Void Oni Mask)',
+                text = {
+                    {
+                        "Creates a {C:tarot}Tarot{} card",
+                        "when a {C:attention}Stone Card{} scores",
+                        "{C:inactive}(Must have room){}"
+                    },
+                    {
+                        "This Joker changes forms",
+                        "when a {C:attention}suit-changing{}",
+                        "{C:tarot}Tarot{} card is used",
+                    }
+                },
+            },
 
             -- abandonia shit, don't mind it
             j_neonmod_spellcheck = {
