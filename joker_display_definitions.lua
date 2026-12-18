@@ -999,12 +999,18 @@ jd_def["j_neonmod_ogerpon"] = { -- Ogerpon
             --border_colour = G.C.CHIPS
         }
     },
-
+    reminder_text = {
+        { ref_table = "card.joker_display_values", ref_value = "leftparen" },
+        { ref_table = "card.joker_display_values", ref_value = "localized_text", colour = G.C.ORANGE },
+        { ref_table = "card.joker_display_values", ref_value = "rightparen" },
+    },
     calc_function = function(card)
         card.joker_display_values.active = false
         card.joker_display_values.sign = "+"
         card.joker_display_values.number = 0
-        card.joker_display_values.xmult = ""
+        card.joker_display_values.leftparen = ""
+        card.joker_display_values.localized_text = ""
+        card.joker_display_values.rightparen = ""
         local count = 0
         local text, _, scoring_hand = JokerDisplay.evaluate_hand()
         if card.ability.extra.mask == "Hearthflame" then
@@ -1041,6 +1047,24 @@ jd_def["j_neonmod_ogerpon"] = { -- Ogerpon
                 end
             end
             card.joker_display_values.number = count
+            card.joker_display_values.leftparen = "("
+            card.joker_display_values.localized_text = localize { type = 'name_text', set = "Enhanced", key = "m_stone" } --localize('', 'Enhanced')
+            card.joker_display_values.rightparen = ")"
+        end
+        if card.ability.extra.mask == "Angelchoir" then
+            if text ~= 'Unknown' then
+                for _, scoring_card in pairs(scoring_hand) do
+                    if scoring_card:is_suit(card.ability.extra.brights) then
+                        count = count +
+                            (JokerDisplay.calculate_card_triggers(scoring_card, scoring_hand) * JokerDisplay.calculate_joker_triggers(card))
+                    end
+                end
+            end
+            card.joker_display_values.sign = ""
+            card.joker_display_values.number = count
+            card.joker_display_values.leftparen = "("
+            card.joker_display_values.localized_text = localize(card.ability.extra.brights, 'suits_plural')
+            card.joker_display_values.rightparen = ")"
         end
     end,
     style_function = function(card, text, reminder_text, extra)
@@ -1068,9 +1092,23 @@ jd_def["j_neonmod_ogerpon"] = { -- Ogerpon
                         text.children[1].children[1].config.colour = G.C.SECONDARY_SET.Tarot
                         text.children[1].children[2].config.colour = G.C.SECONDARY_SET.Tarot
                     end
+                    if card.ability.extra.mask == "Angelchoir" then
+                        text.children[1].children[1].config.colour = G.C.FILTER
+                        text.children[1].children[2].config.colour = G.C.FILTER
+                    end
                 end
             end
         end
+        local suit_node = reminder_text and reminder_text.children and reminder_text.children[2]
+        if suit_node then
+            if card.ability.extra.mask == "Cornerstone" then
+                suit_node.config.colour = G.C.SECONDARY_SET.Tarot
+            end
+            if card.ability.extra.mask == "Angelchoir" then
+                suit_node.config.colour = lighten(G.C.SUITS[card.ability.extra.brights], 0.35)
+            end
+        end
+
         return false
     end,
 }

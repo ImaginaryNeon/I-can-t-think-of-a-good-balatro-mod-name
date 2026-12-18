@@ -233,19 +233,19 @@ SMODS.Joker {
 SMODS.Joker { -- Ogerpon (Teal Mask)
     key = "ogerpon",
     rarity = 3,
-    atlas = 'jonklers2',
-    pos = { x = 0, y = 4 },
-    soul_pos = { x = 2, y = 3 },
+    atlas = 'tealmask',
+    pos = { x = 0, y = 3 },
+    soul_pos = { x = 0, y = 0 },
     cost = 9,
     --discovered = false,
     blueprint_compat = true,
     demicoloncompat = true,
     attributes = { 'scaling', 'mult', 'videogame', 'tarot', 'economy', 'xmult', 'enhancements' },
-    config = { extra = { mult = 0, mult_gain = 1, xmult = 1, xmult_gain = 0.25, dollars = 1, mask = "Teal" } },
+    config = { extra = { mult = 0, mult_gain = 1, xmult = 1, xmult_gain = 0.25, dollars = 1, mask = "Teal", brights = 'zero_Brights' } },
     loc_vars = function(self, info_queue, card)
         local key
         if card.ability.extra.mask == "Teal" then
-            key = self.key .. "_teal"
+            key = self.key -- .. "_teal"
             return { key = key, vars = { card.ability.extra.mult, card.ability.extra.mult_gain } }
         end
         if card.ability.extra.mask == "Wellspring" then
@@ -261,25 +261,53 @@ SMODS.Joker { -- Ogerpon (Teal Mask)
             info_queue[#info_queue + 1] = G.P_CENTERS.m_stone
             return { key = key, vars = {} }
         end
+        if card.ability.extra.mask == "Angelchoir" then
+            key = self.key .. "_gabriel"
+            local thingy = card.ability.extra
+            return {
+                key = key,
+                vars = { localize(thingy.brights, 'suits_singular'), thingy.dollars, thingy.xmult * 0.5, thingy.mult * 0.5, colours = { G.C.SUITS[thingy.brights] } }
+            }
+        end
+        if card.ability.extra.mask == "Switchblade" then
+            key = self.key .. "_france"
+            return { key = key, vars = {} }
+        end
+        if card.ability.extra.mask == "Ashfury" then
+            key = self.key .. "_ceroba"
+            return { key = key, vars = {} }
+        end
         return { vars = { card.ability.extra.mult, card.ability.extra.mult_gain } }
     end,
     calculate = function(self, card, context)
         if context.setting_blind then -- add masks
             if card.ability.extra.mask == "Teal" then
-                card.children.floating_sprite:set_sprite_pos({ x = 0, y = 2 })
+                card.children.floating_sprite:set_sprite_pos({ x = 0, y = 1 })
             end
             if card.ability.extra.mask == "Wellspring" then
-                card.children.floating_sprite:set_sprite_pos({ x = 1, y = 2 })
+                card.children.floating_sprite:set_sprite_pos({ x = 1, y = 1 })
             end
             if card.ability.extra.mask == "Hearthflame" then
-                card.children.floating_sprite:set_sprite_pos({ x = 2, y = 2 })
+                card.children.floating_sprite:set_sprite_pos({ x = 2, y = 1 })
             end
             if card.ability.extra.mask == "Cornerstone" then
-                card.children.floating_sprite:set_sprite_pos({ x = 3, y = 2 })
+                card.children.floating_sprite:set_sprite_pos({ x = 3, y = 1 })
+            end
+            if card.ability.extra.mask == "Void Oni" then
+                card.children.floating_sprite:set_sprite_pos({ x = 4, y = 1 })
+            end
+            if card.ability.extra.mask == "Ashfury" then
+                card.children.floating_sprite:set_sprite_pos({ x = 5, y = 1 })
+            end
+            if card.ability.extra.mask == "Angelchoir" then
+                card.children.floating_sprite:set_sprite_pos({ x = 0, y = 2 })
+            end
+            if card.ability.extra.mask == "Switchblade" then
+                card.children.floating_sprite:set_sprite_pos({ x = 1, y = 2 })
             end
         end
         if context.end_of_round then -- put away mask
-            card.children.floating_sprite:set_sprite_pos({ x = 2, y = 3 })
+            card.children.floating_sprite:set_sprite_pos({ x = 0, y = 0 })
         end
         if context.money_altered and card.ability.extra.mask == "Teal" and not context.blueprint then
             if context.amount < 0 then
@@ -295,6 +323,44 @@ SMODS.Joker { -- Ogerpon (Teal Mask)
             if card.ability.extra.mask == "Wellspring" then
                 return {
                     dollars = card.ability.extra.dollars
+                }
+            end
+        end
+        if context.individual and context.cardarea == G.play and context.other_card:is_suit(card.ability.extra.brights)
+            and card.ability.extra.mask == "Angelchoir" then
+            local types = { 'dollars', 'xmult', 'mult', 'tarot' }
+            local randomtype = pseudorandom_element(types, "neonmod_ogerpon_gabriel" .. G.GAME.round_resets.ante)
+            if randomtype ~= 'tarot' then
+                if randomtype == 'dollars' then
+                    return {
+                        dollars = card.ability.extra.dollars
+                    }
+                end
+                if randomtype ~= 'dollars' then
+                    return {
+                        [randomtype] = card.ability.extra[randomtype] * 0.5
+                    }
+                end
+            end
+            if randomtype == 'tarot' and #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
+                G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
+                return {
+                    extra = {
+                        message = localize('k_plus_tarot'),
+                        message_card = card,
+                        func = function() -- This is for timing purposes, everything here runs after the message
+                            G.E_MANAGER:add_event(Event({
+                                func = (function()
+                                    SMODS.add_card {
+                                        set = 'Tarot',
+                                        key_append = 'neonmod_ogerpon_fortnitebattlepass'
+                                    }
+                                    G.GAME.consumeable_buffer = 0
+                                    return true
+                                end)
+                            }))
+                        end
+                    },
                 }
             end
         end
@@ -380,26 +446,47 @@ SMODS.Joker { -- Ogerpon (Teal Mask)
         end
 
         if context.using_consumeable and not context.blueprint then
-            if context.consumeable.ability.name == "The Star" then -- Teal
+            --print(context.consumeable.config) -- context.consumeable.ability.name
+            if context.consumeable.config.center_key == "c_star" then -- Teal
                 card.ability.extra.mask = "Teal"
+                card.children.center:set_sprite_pos({ x = 0, y = 3 })
+                card.children.floating_sprite:set_sprite_pos({ x = 0, y = 1 })
+            end
+            if context.consumeable.config.center_key == "c_moon" then -- Wellspring
+                card.ability.extra.mask = "Wellspring"
+                card.children.center:set_sprite_pos({ x = 1, y = 3 })
+                card.children.floating_sprite:set_sprite_pos({ x = 1, y = 1 })
+            end
+            if context.consumeable.config.center_key == "c_sun" then -- Hearthflame
+                card.ability.extra.mask = "Hearthflame"
+                card.children.center:set_sprite_pos({ x = 2, y = 3 })
+                card.children.floating_sprite:set_sprite_pos({ x = 2, y = 1 })
+            end
+            if context.consumeable.config.center_key == "c_world" then -- Cornerstone
+                card.ability.extra.mask = "Cornerstone"
+                card.children.center:set_sprite_pos({ x = 3, y = 3 })
+                card.children.floating_sprite:set_sprite_pos({ x = 3, y = 1 })
+            end
+            --[[if context.consumeable.config.center_key == "c_akyrs_umbral_break_up" then -- Void Oni Mask
+                card.ability.extra.mask = "Void Oni"
+                card.children.center:set_sprite_pos({ x = 4, y = 3 })
+                card.children.floating_sprite:set_sprite_pos({ x = 4, y = 1 })
+            end--]]
+            if context.consumeable.config.center_key == "c_eroba_ketsukane" then -- Ceroba
+                card.ability.extra.mask = "Ashfury"
+                card.children.center:set_sprite_pos({ x = 5, y = 3 })
+                card.children.floating_sprite:set_sprite_pos({ x = 5, y = 1 })
+            end
+            if context.consumeable.config.center_key == "c_zero_light" then -- Gabriel
+                card.ability.extra.mask = "Angelchoir"
                 card.children.center:set_sprite_pos({ x = 0, y = 4 })
                 card.children.floating_sprite:set_sprite_pos({ x = 0, y = 2 })
             end
-            if context.consumeable.ability.name == "The Moon" then -- Wellspring
-                card.ability.extra.mask = "Wellspring"
+            if context.consumeable.config.center_key == "c_france" then -- Spy
+                card.ability.extra.mask = "Switchblade"
                 card.children.center:set_sprite_pos({ x = 1, y = 4 })
                 card.children.floating_sprite:set_sprite_pos({ x = 1, y = 2 })
-            end
-            if context.consumeable.ability.name == "The Sun" then -- Hearthflame
-                card.ability.extra.mask = "Hearthflame"
-                card.children.center:set_sprite_pos({ x = 2, y = 4 })
-                card.children.floating_sprite:set_sprite_pos({ x = 2, y = 2 })
-            end
-            if context.consumeable.ability.name == "The World" then -- Cornerstone
-                card.ability.extra.mask = "Cornerstone"
-                card.children.center:set_sprite_pos({ x = 3, y = 4 })
-                card.children.floating_sprite:set_sprite_pos({ x = 3, y = 2 })
-            end
+            end --]]
         end
     end,
 }

@@ -131,6 +131,13 @@ SMODS.Atlas { -- LEND ME YOUR POWER!
     py = 95
 }
 
+SMODS.Atlas { -- Ogerpon
+    key = "tealmask",
+    path = "Ogerpon.png",
+    px = 71,
+    py = 95
+}
+
 Neonmod.custom_colors = {
     FLOWERMAN = HEX("fee601"),
     banners = {

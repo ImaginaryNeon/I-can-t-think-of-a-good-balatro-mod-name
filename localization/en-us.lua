@@ -609,7 +609,7 @@ return {
                     "{X:red,C:white}X#1#{} Mult",
                 }
             },
-            j_neonmod_ogerpon_teal = {
+            j_neonmod_ogerpon = {
                 name = 'Ogerpon',
                 text = {
                     {
@@ -684,7 +684,65 @@ return {
                     }
                 },
             },
-
+            j_neonmod_ogerpon_ceroba = {
+                name = 'Ogerpon (Ashfury Mask)',
+                text = {
+                    {
+                        "{C:green}#1# in #2#{} chance",
+                        -- "1 in 2 chance for played",
+                        "when a {C:attention}Stone Card{} scores",
+                        -- "Suits to give X0.9 Blind size",
+                        "{C:inactive}(Must have room){}"
+                        -- "when scored",
+                    },
+                    {
+                        "This Joker changes forms",
+                        "when a {C:attention}suit-changing{}",
+                        "{C:tarot}Tarot{} card is used",
+                    }
+                },
+            },
+            j_neonmod_ogerpon_gabriel = { -- 0 ERROR "Brights"
+                name = 'Ogerpon (Angelchoir Mask)',
+                text = {
+                    {
+                        "Played cards with {V:1}#1#{} suit",
+                        -- "Played cards with Bright suit",
+                        "randomly give {C:money}$#2#{}, {X:mult,C:white} X#3# {} Mult,",
+                        -- "randomly give $1, {X1.25} Mult",
+                        "{C:mult}+#4#{} Mult, or create a {C:tarot}Tarot{} card",
+                        -- "+10 Mult, or create a Tarot card",
+                        "when scored",
+                        "{C:inactive}(Must have room){}",
+                        "{C:inactive,s:0.8}(Scaling values are equal to {C:attention,s:0.8}half{C:inactive,s:0.8} of",
+                        "{C:inactive,s:0.8}the values of their respective masks)",
+                    },
+                    {
+                        "This Joker changes forms",
+                        "when a {C:attention}suit-changing{}",
+                        "{C:tarot}Tarot{} card is used",
+                    }
+                },
+            },
+            j_neonmod_ogerpon_france = { -- Aiko Shen "Pure Ranks"
+                name = 'Ogerpon (Switchblade Mask)',
+                text = {
+                    {
+                        "If scoring hand has at least {C:attention}5{} cards,",
+                        -- If scoring hand has at least 5 cards,
+                        "The {C:attention}fifth{} played card gives {X:mult,C:white}X#1#{} Mult",
+                        -- the last played card gives (X2) Mult
+                        "when scored",
+                        -- when scored
+                    },
+                    {
+                        "This Joker changes forms",
+                        "when a {C:attention}suit-changing{}",
+                        "{C:tarot}Tarot{} card is used",
+                        "{C:inactive,s=0.6}(I'm not changing the wording for this)",
+                    }
+                },
+            },
             -- abandonia shit, don't mind it
             j_neonmod_spellcheck = {
                 name = 'Spell Check',
