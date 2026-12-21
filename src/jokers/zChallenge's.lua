@@ -119,3 +119,43 @@ SMODS.Challenge {
         -- seal = 'Blue',
     },
 }
+
+SMODS.Challenge {
+    key = "tcfna",
+    rules = {
+        custom = {
+            { id = 'neonmod_campaign_required',            value = true },
+            { id = 'neonmod_gain_booster_slots_each_ante', value = 1 }, -- G.shop_booster
+        },
+        modifiers = {
+            --{ id = 'joker_slots', value = 2 },
+            { id = 'dollars', value = 40 },
+        }
+    },
+    restrictions = {
+        banned_cards = {
+            { id = 'j_dna' },
+            { id = 'c_mannpower_supernova' },
+        },
+        --banned_tags = {
+        --{ id = 'tag_buffoon' },
+        --},
+        --banned_other = {
+        --{ id = 'bl_hook', type = 'blind' },
+        --},
+    },
+    jokers = {
+        { id = 'j_neonmod_tcfna', eternal = true }
+    },
+    vouchers = {
+        { id = 'v_crystal_ball' },
+        { id = 'v_omen_globe' }
+    },
+    --consumeables = {
+    --{ id = 'c_lovers' }, --, eternal = true },
+    --},
+    deck = {
+        type = "Challenge Deck",
+        -- seal = 'Blue',
+    },
+}

@@ -1049,9 +1049,18 @@ return {
         challenge_names = {
             c_neonmod_rewound = "Rewound",
             c_neonmod_partikeo = "Particle Accelerator",
+            c_neonmod_tcfna = "The Campaign For North Africa",
         },
         v_text = {
             ch_c_neonmod_test = { "Testing, testing,", "one two three four.", },
+            ch_c_neonmod_campaign_required = {
+                "{C:red}Lose the game{} when entering a {C:attention}Showdown Blind{}, unless {C:attention}TCFNA{} is active",
+                -- has had its conditions met.
+            },
+            ch_c_neonmod_gain_booster_slots_each_ante = {
+                "Earn {C:attention}+1{} Booster Pack slot in the shop after defeating a {C:attention}Boss Blind{}",
+                -- after defeating a Boss Blind
+            },
         },
         dictionary = {
             k_neonmod_unbound = "Unbound",
