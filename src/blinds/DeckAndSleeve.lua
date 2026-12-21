@@ -128,7 +128,7 @@ SMODS.Back {
 	key = 'primesoul',
 	atlas = 'deck',
 	pos = { x = 3, y = 0 },
-	config = { ante_scaling = 2 },
+	config = { ante_scaling = 1.5 },
 	unlocked = false,
 	loc_vars = function(self, info_queue, back)
 		return { vars = { self.config.ante_scaling } }

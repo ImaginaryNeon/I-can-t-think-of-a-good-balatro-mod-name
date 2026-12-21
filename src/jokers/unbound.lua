@@ -50,6 +50,7 @@ SMODS.Joker {
     demicoloncompat = false,
     no_collection = true,
     attributes = { 'retrigger', 'rank', 'two', 'five', 'eight', 'unbound', 'videogame' },
+    pools = { ["Self-Insert"] = true, },
     rarity = "neonmod_unbound",
     cost = 10,
     loc_vars = function(self, info_queue, card)

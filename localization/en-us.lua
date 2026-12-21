@@ -1132,7 +1132,29 @@ return {
                 "Why won't you air the stories",
                 "I've been submitting?!",
                 "You cowards!", },
-        }
+        },
+        akyrs_misc = {
+            mod_label = {
+                { "Aikoyori's",                      "Shenanigoris" },
+                { "Aikoyori (Shelgon) @ Normal Gem" },
+                { "Aikoyori (Mudsdale) @ Figy Berry" },
+            },
+            flavour_text = {
+                { "I can't think of a good flavor text" },
+                { "I've come to make an announcement" },
+                { "by the way, the stupendium joker",   "has a bunch of loss quotes",    "with specific Joker combos" },
+                { "Hello, Gordon!" },
+                { "goes against wolf agenda",           "of 'fuck radio in particular'" },
+                { "*giggles and shits*" },
+                { "gained strength from the fallen!" },
+                { "also try Fortress of Lies" },
+                { "often alludes to random forums" },
+                { "wait, I'm in the wrong badge" },
+                { "You can tell I'm bored as hell",     "'cause I'm adding flavor text", "to another mod's badge" },
+                { "Ability: Stamina", "Tera Type: Fighting", "EVs: 248 HP / 8 Atk / 252 Def", "Impish Nature",
+                    "- Body Press", "- Earthquake", "- Sleep Talk", "- Rest" },
+            },
+        },
     }
 
 }

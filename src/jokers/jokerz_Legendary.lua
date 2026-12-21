@@ -6,6 +6,7 @@ SMODS.Joker {
     pos = { x = 3, y = 3 },
     soul_pos = { x = 4, y = 3 },
     pronouns = "he_him",
+    pools = { ["Self-Insert"] = true, },
     config = {
         extra = {
             xmult_base = 1,
@@ -293,7 +294,8 @@ SMODS.Joker { -- All hands below level 99 are considered level 99, all hands are
     calculate = function(self, card, context)
         if context.before and not context.blueprint then
             if G.GAME.hands[context.scoring_name].level < math.floor(card.ability.extra.level) then
-                local list = { "LEND ME YOUR POWER!", "WITH YOUR POWERS COMBINED!", "TAKE THAT!", "OMEGA FLOWERY!" }
+                local list = { "LEND ME YOUR POWER!", "WITH YOUR POWERS COMBINED!", "TAKE THAT!", "OMEGA FLOWERY!",
+                    "LAST JARONA!", "JARONA!" }
                 local random_element = pseudorandom_element(list, "neonmod_omegajarona" .. G.GAME.round_resets.ante)
                 return {
                     level_up = to_number(math.max(

@@ -41,6 +41,7 @@ SMODS.Joker {
         y = 0
     },
     config = { extra = { repetitions = 1, unbound = "j_neonmod_unboundradio" } },
+    pools = { ["Self-Insert"] = true, },
     blueprint_compat = true,
     demicoloncompat = false,
     attributes = { 'retrigger', 'rank', 'two', 'five', 'eight', 'overrule_compat', 'videogame' },
