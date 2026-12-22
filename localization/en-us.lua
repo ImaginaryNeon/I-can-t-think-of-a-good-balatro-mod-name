@@ -1156,6 +1156,7 @@ return {
                 { "goes against wolf agenda",           "of 'fuck radio in particular'" },
                 { "*giggles and shits*" },
                 { "gained strength from the fallen!" },
+                { "ain't it nice?" },
                 { "also try Fortress of Lies" },
                 { "often alludes to random forums" },
                 { "wait, I'm in the wrong badge" },
